@@ -5,6 +5,7 @@ import ConfigPanel from './components/ConfigPanel';
 import CommandPanel from './components/CommandPanel';
 import AddConfigForm from './components/AddConfigForm';
 import { ImportModal, ProfileModal } from './components/Modals';
+import DiffPage from './pages/DiffPage';
 import { DEFAULT_PROFILES, nextId } from './data';
 import { dupKeys, loadState, saveState } from './utils';
 
@@ -43,6 +44,7 @@ function initState() {
 }
 
 export default function App() {
+  const [page, setPage] = useState('config');
   const [state, setState] = useState(initState);
   const [showImport, setShowImport] = useState(false);
   const [showAddForm, setShowAddForm] = useState(false);
@@ -147,6 +149,8 @@ export default function App() {
   return (
     <div className="app">
       <Header
+        page={page}
+        onPageChange={setPage}
         commandType={commandType}
         onCommandTypeChange={setCommandType}
         profiles={state.profiles}
@@ -155,55 +159,62 @@ export default function App() {
         onCloneProfile={cloneProfile}
         onManageProfiles={() => setShowProfileModal(true)}
       />
-      <Toolbar
-        search={search}
-        onSearchChange={setSearch}
-        onEnableAll={enableAll}
-        onDisableAll={disableAll}
-        onImport={() => setShowImport(true)}
-        onAdd={() => setShowAddForm(v => !v)}
-        addActive={showAddForm}
-      />
-      {showAddForm && <AddConfigForm onAdd={addConf} onCancel={() => setShowAddForm(false)} />}
 
-      <div className="main">
-        <ConfigPanel
-          configs={configs}
-          search={search}
-          collapsed={state.collapsed}
-          activeProfile={state.activeProfile}
-          dups={dups}
-          onToggleConf={toggleConf}
-          onChangeKey={changeKey}
-          onChangeValue={changeValue}
-          onDeleteConf={deleteConf}
-          onBulkEnable={bulkEnable}
-          onBulkDisable={bulkDisable}
-          onToggleCollapse={toggleCollapse}
-        />
-        <div
-          className={`resizer${resizerDragging ? ' dragging' : ''}`}
-          onMouseDown={onResizerMouseDown}
-        />
-        <CommandPanel
-          commandType={commandType}
-          configs={configs}
-          dups={dups}
-          style={{ width: cmdPanelWidth }}
-        />
-      </div>
+      {page === 'diff' && <DiffPage />}
 
-      {showImport && <ImportModal onClose={() => setShowImport(false)} onImport={handleImport} />}
-      {showProfileModal && (
-        <ProfileModal
-          profiles={state.profiles}
-          activeProfile={state.activeProfile}
-          onClose={() => setShowProfileModal(false)}
-          onCreate={createProfile}
-          onRename={renameProfile}
-          onDelete={deleteProfile}
-          onSwitch={(name) => { switchProfile(name); setShowProfileModal(false); }}
-        />
+      {page === 'config' && (
+        <>
+          <Toolbar
+            search={search}
+            onSearchChange={setSearch}
+            onEnableAll={enableAll}
+            onDisableAll={disableAll}
+            onImport={() => setShowImport(true)}
+            onAdd={() => setShowAddForm(v => !v)}
+            addActive={showAddForm}
+          />
+          {showAddForm && <AddConfigForm onAdd={addConf} onCancel={() => setShowAddForm(false)} />}
+
+          <div className="main">
+            <ConfigPanel
+              configs={configs}
+              search={search}
+              collapsed={state.collapsed}
+              activeProfile={state.activeProfile}
+              dups={dups}
+              onToggleConf={toggleConf}
+              onChangeKey={changeKey}
+              onChangeValue={changeValue}
+              onDeleteConf={deleteConf}
+              onBulkEnable={bulkEnable}
+              onBulkDisable={bulkDisable}
+              onToggleCollapse={toggleCollapse}
+            />
+            <div
+              className={`resizer${resizerDragging ? ' dragging' : ''}`}
+              onMouseDown={onResizerMouseDown}
+            />
+            <CommandPanel
+              commandType={commandType}
+              configs={configs}
+              dups={dups}
+              style={{ width: cmdPanelWidth }}
+            />
+          </div>
+
+          {showImport && <ImportModal onClose={() => setShowImport(false)} onImport={handleImport} />}
+          {showProfileModal && (
+            <ProfileModal
+              profiles={state.profiles}
+              activeProfile={state.activeProfile}
+              onClose={() => setShowProfileModal(false)}
+              onCreate={createProfile}
+              onRename={renameProfile}
+              onDelete={deleteProfile}
+              onSwitch={(name) => { switchProfile(name); setShowProfileModal(false); }}
+            />
+          )}
+        </>
       )}
     </div>
   );

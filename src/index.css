@@ -253,8 +253,108 @@ select { cursor: pointer; }
 .empty-state .icon { font-size: 36px; margin-bottom: 12px; }
 .empty-state p { font-size: 13px; }
 
+/* ── Page nav tabs ── */
+.page-nav { display: flex; gap: 2px; margin-left: 6px; }
+.page-tab {
+  padding: 4px 14px; border-radius: var(--radius); font-size: 13px; font-weight: 500;
+  cursor: pointer; border: 1px solid transparent; color: var(--text-dim);
+  background: transparent; transition: all .15s;
+}
+.page-tab:hover  { color: var(--text); background: var(--surface3); }
+.page-tab.active { color: var(--text-bright); background: var(--surface3); border-color: var(--border2); }
+
+/* ── Diff page layout ── */
+.diff-page { display: flex; flex-direction: column; flex: 1; overflow: hidden; min-height: 0; }
+
+/* Editors strip */
+.diff-editors { display: flex; height: 260px; flex-shrink: 0; border-bottom: 2px solid var(--border); }
+.diff-editor { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.diff-editor-sep { width: 3px; background: var(--border2); flex-shrink: 0; }
+.diff-editor-header {
+  display: flex; align-items: center; gap: 4px;
+  padding: 5px 10px; background: var(--surface2);
+  border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.diff-editor-label { font-size: 12px; font-weight: 600; color: var(--text-dim); flex: 1; text-transform: uppercase; letter-spacing: .4px; }
+.diff-textarea {
+  flex: 1; background: var(--bg); color: var(--text); border: none; outline: none;
+  padding: 10px 14px; font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 12.5px; line-height: 1.6; resize: none; width: 100%;
+}
+.diff-textarea::placeholder { color: var(--text-dim); opacity: .5; }
+
+/* Toolbar */
+.diff-toolbar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 8px 14px; background: var(--surface);
+  border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.diff-view-toggle { display: flex; }
+.diff-view-toggle .btn { border-radius: 0; border-right-width: 0; }
+.diff-view-toggle .btn:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.diff-view-toggle .btn:last-child  { border-radius: 0 var(--radius) var(--radius) 0; border-right-width: 1px; }
+.diff-stats { display: flex; gap: 12px; font-size: 12px; font-family: 'SFMono-Regular', Consolas, monospace; }
+.stat-del { color: var(--red); }
+.stat-ins { color: var(--green); }
+.stat-eq  { color: var(--text-dim); }
+
+/* Diff output */
+.diff-output {
+  flex: 1; overflow-y: auto;
+  font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12.5px;
+}
+
+/* Split view */
+.diff-split { display: flex; min-height: 100%; }
+.diff-split-side { flex: 1; min-width: 0; }
+.diff-split-sep { width: 1px; background: var(--border2); flex-shrink: 0; }
+
+/* Unified view */
+.diff-unified { min-height: 100%; }
+
+/* Diff lines */
+.diff-line {
+  display: flex; align-items: baseline;
+  min-height: 22px; line-height: 1.5; border-bottom: 1px solid transparent;
+}
+.diff-line.diff-del  { background: rgba(248, 81, 73, .12); border-bottom-color: rgba(248, 81, 73, .08); }
+.diff-line.diff-ins  { background: rgba(63, 185, 80, .12);  border-bottom-color: rgba(63, 185, 80, .08); }
+.diff-line.diff-empty { background: rgba(80, 80, 80, .06); min-height: 22px; }
+
+.diff-lineno {
+  width: 46px; min-width: 46px; text-align: right;
+  padding: 2px 8px; color: var(--text-dim); font-size: 11px;
+  border-right: 1px solid var(--border); user-select: none; flex-shrink: 0;
+}
+.diff-line.diff-del .diff-lineno { color: rgba(248, 81, 73, .7); }
+.diff-line.diff-ins .diff-lineno { color: rgba(63, 185, 80, .7); }
+
+.diff-content { padding: 2px 12px; white-space: pre-wrap; word-break: break-all; flex: 1; }
+
+/* Unified prefix (+/-/ ) */
+.diff-prefix {
+  width: 22px; min-width: 22px; text-align: center;
+  padding: 2px 0; flex-shrink: 0; user-select: none; font-weight: 600;
+  border-right: 1px solid var(--border);
+}
+.diff-line.diff-del .diff-prefix { color: var(--red); }
+.diff-line.diff-ins .diff-prefix { color: var(--green); }
+.diff-line:not(.diff-del):not(.diff-ins) .diff-prefix { color: var(--text-dim); }
+
+/* Placeholder */
+.diff-placeholder {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  color: var(--text-dim); gap: 8px;
+}
+.diff-placeholder-icon { font-size: 40px; }
+.diff-placeholder p { font-size: 14px; }
+.diff-placeholder-hint { font-size: 12px; opacity: .6; }
+
 @media (max-width: 680px) {
   .main { flex-direction: column; }
   .command-panel { width: 100% !important; border-top: 1px solid var(--border); }
   .config-key { width: 160px; }
+  .diff-editors { flex-direction: column; height: 400px; }
+  .diff-editor-sep { width: 100%; height: 3px; }
 }
