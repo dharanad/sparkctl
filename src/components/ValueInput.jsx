@@ -5,7 +5,7 @@ export default function ValueInput({ configKey, value, onChange, className, plac
 
   if (type === 'boolean') {
     return (
-      <div className="bool-seg">
+      <div className={`bool-seg${className ? ` ${className}` : ''}`}>
         <button
           type="button"
           className={value === 'true' ? 'active-true' : ''}
