@@ -1,4 +1,26 @@
-import { nextId, bumpId, CATEGORIES, CATEGORY_COLORS } from './data';
+import { nextId, bumpId } from './data';
+
+/* ── Value type system ── */
+
+export const ENUM_OPTIONS = {
+  'spark.log.level':                      ['INFO', 'DEBUG', 'WARN', 'ERROR', 'TRACE'],
+  'spark.sql.timestampType':              ['TIMESTAMP_NTZ', 'TIMESTAMP_LTZ'],
+  'spark.hadoop.google.cloud.auth.type':  ['APPLICATION_DEFAULT', 'SERVICE_ACCOUNT_JSON_KEYFILE', 'COMPUTE_ENGINE'],
+};
+
+/** Derive type from key + current value (used for existing config rows). */
+export function getValueType(key, value) {
+  if (ENUM_OPTIONS[key]) return 'enum';
+  if (value === 'true' || value === 'false') return 'boolean';
+  return 'string';
+}
+
+/** Derive type from key alone (used in the add form before a value is set). */
+export function inferTypeFromKey(key) {
+  if (ENUM_OPTIONS[key]) return 'enum';
+  if (/\.enabled$|Enabled/.test(key)) return 'boolean';
+  return 'string';
+}
 
 /* ── Quoting ── */
 export function quoteValue(v) {

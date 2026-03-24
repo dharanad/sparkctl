@@ -153,6 +153,32 @@ html, body, #root { height: 100%; background: var(--bg); color: var(--text); fon
 .row-actions { display: flex; opacity: 0; transition: opacity .15s; flex-shrink: 0; }
 .config-row:hover .row-actions { opacity: 1; }
 
+/* ── Bool segmented control ── */
+.bool-seg {
+  display: flex; flex-shrink: 0;
+  border: 1px solid var(--border2); border-radius: var(--radius); overflow: hidden;
+}
+.bool-seg button {
+  padding: 2px 10px; font-size: 12px;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  cursor: pointer; border: none; background: var(--surface2);
+  color: var(--text-dim); transition: all .15s; line-height: 1.6;
+}
+.bool-seg button:first-child { border-right: 1px solid var(--border2); }
+.bool-seg button.active-true  { background: rgba(63,185,80,.2);  color: var(--green); font-weight: 600; }
+.bool-seg button.active-false { background: rgba(248,81,73,.15); color: var(--red);   font-weight: 600; }
+.bool-seg button:hover:not(.active-true):not(.active-false) { background: var(--surface3); color: var(--text); }
+
+/* ── Enum select in config row ── */
+.config-value-select {
+  flex: 1; min-width: 0;
+  font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12.5px; color: var(--yellow);
+  background: transparent; border: 1px solid transparent; border-radius: var(--radius);
+  padding: 2px 5px; outline: none; cursor: pointer;
+}
+.config-value-select:hover { border-color: var(--border2); }
+.config-value-select:focus { border-color: var(--accent); background: var(--surface2); color: var(--text); }
+
 /* ── Add form ── */
 .add-form {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;

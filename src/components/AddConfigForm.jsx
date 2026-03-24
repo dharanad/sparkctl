@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
-import { CATEGORIES } from '../data';
-import { nextId } from '../data';
-import { guessCategory } from '../utils';
+import { CATEGORIES, nextId } from '../data';
+import { guessCategory, inferTypeFromKey, ENUM_OPTIONS } from '../utils';
+import ValueInput from './ValueInput';
 
 export default function AddConfigForm({ onAdd, onCancel }) {
   const [key, setKey]         = useState('');
@@ -11,11 +11,15 @@ export default function AddConfigForm({ onAdd, onCancel }) {
 
   useEffect(() => { keyRef.current?.focus(); }, []);
 
-  // Auto-guess category as user types key
   const handleKeyChange = (v) => {
     setKey(v);
-    const guessed = guessCategory(v);
-    if (guessed) setCategory(guessed);
+    setCategory(guessCategory(v));
+    // Auto-set a sensible default value when the field is still empty
+    if (!value) {
+      const type = inferTypeFromKey(v);
+      if (type === 'boolean') setValue('true');
+      else if (type === 'enum') setValue(ENUM_OPTIONS[v]?.[0] ?? '');
+    }
   };
 
   const submit = (e) => {
@@ -39,13 +43,12 @@ export default function AddConfigForm({ onAdd, onCancel }) {
         spellCheck={false}
       />
       <span style={{ color: 'var(--text-dim)', fontFamily: 'monospace' }}>=</span>
-      <input
-        className="add-form-val"
-        type="text"
-        placeholder="value"
+      <ValueInput
+        configKey={key}
         value={value}
-        onChange={e => setValue(e.target.value)}
-        spellCheck={false}
+        onChange={setValue}
+        className="add-form-val"
+        placeholder="value"
       />
       <select value={category} onChange={e => setCategory(e.target.value)}>
         {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}

@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { CATEGORIES, CATEGORY_COLORS } from '../data';
+import ValueInput from './ValueInput';
 
 /* ── Toggle ── */
 function Toggle({ checked, onChange }) {
@@ -31,12 +32,11 @@ function ConfigRow({ conf, onToggle, onChangeKey, onChangeValue, onDelete, showC
         title={conf.key}
       />
       <span className="config-eq">=</span>
-      <input
-        className="config-value"
+      <ValueInput
+        configKey={conf.key}
         value={conf.value}
-        onChange={e => onChangeValue(e.target.value)}
-        spellCheck={false}
-        title={conf.value}
+        onChange={onChangeValue}
+        className="config-value"
       />
       {showCat && <CatBadge category={conf.category} />}
       {isDup && (
